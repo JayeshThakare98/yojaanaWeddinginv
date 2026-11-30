@@ -81,3 +81,21 @@ music.addEventListener('pause',updateMusicLabel);
   document.addEventListener('visibilitychange',()=>{last=performance.now()});
   frame=requestAnimationFrame(animate);
 })();
+
+// Countdown to the published wedding muhurta (India Standard Time).
+(()=>{
+  const target=new Date('2026-12-14T13:45:00+05:30').getTime();
+  const parts={days:document.getElementById('count-days'),hours:document.getElementById('count-hours'),minutes:document.getElementById('count-minutes'),seconds:document.getElementById('count-seconds')};
+  function tick(){
+    let remaining=Math.max(0,target-Date.now());
+    const days=Math.floor(remaining/86400000);remaining%=86400000;
+    const hours=Math.floor(remaining/3600000);remaining%=3600000;
+    const minutes=Math.floor(remaining/60000);remaining%=60000;
+    const seconds=Math.floor(remaining/1000);
+    parts.days.textContent=String(days).padStart(2,'0');
+    parts.hours.textContent=String(hours).padStart(2,'0');
+    parts.minutes.textContent=String(minutes).padStart(2,'0');
+    parts.seconds.textContent=String(seconds).padStart(2,'0');
+  }
+  tick();window.setInterval(tick,1000);
+})();
